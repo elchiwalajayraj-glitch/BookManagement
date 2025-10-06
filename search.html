@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Search Book - Book Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #4caf50;
+        }
+        
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        button {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #4caf50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Search Book</h1>
+
+    <form action="#" method="get">
+        <label for="search">Enter Book Title or Keyword:</label>
+        <input type="text" id="search" name="search" placeholder="e.g. The Alchemist" required>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <a href="booksmanagement.html">← Back to Home</a>
+
+</body>
+
+</html>

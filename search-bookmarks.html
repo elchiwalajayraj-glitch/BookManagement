@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Search Bookmarks</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <strong>Search</strong>
+    <nav class="nav-links">
+      <a href="bookmark-home.html">Home</a>
+      <a href="view-bookmarks.php">View</a>
+    </nav>
+    <button id="theme-toggle" class="btn outline">Theme</button>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Search Bookmarks (JSON)</h1>
+  <div class="form-row">
+    <input id="q" class="input" placeholder="Search by title or tag…" />
+    <button id="go" class="btn">Search</button>
+  </div>
+  <ul id="results" class="list" style="margin-top:1rem"></ul>
+</main>
+
+<footer class="container footer">© 2025 CHARUSAT</footer>
+<script>
+  async function load() {
+    try {
+      const res = await fetch('data/bookmarks.json', { cache:'no-store' });
+      if (res.ok) return await res.json();
+    } catch {}
+    return [];
+  }
+  function render(list) {
+    const ul = document.getElementById('results');
+    ul.innerHTML = '';
+    list.forEach(it => {
+      const li = document.createElement('li');
+      li.className = 'card';
+      li.innerHTML = '<strong>' + (it.title||'') + '</strong> — ' +
+        '<a target="_blank" rel="noopener" href="'+(it.url||'#')+'">'+(it.url||'')+'</a>' +
+        '<div class="help">'+(Array.isArray(it.tags)?it.tags.join(', '):(it.tags||''))+'</div>';
+      ul.appendChild(li);
+    });
+    if (!list.length) ul.innerHTML = '<li class="card">No results</li>';
+  }
+  (async function init(){
+    const data = await load();
+    const btn = document.getElementById('go');
+    const q = document.getElementById('q');
+    const doSearch = () => {
+      const term = q.value.trim().toLowerCase();
+      const out = data.filter(it => ((it.title||'') + ' ' + (it.url||'') + ' ' + (Array.isArray(it.tags)?it.tags.join(' '):(it.tags||''))).toLowerCase().includes(term));
+      render(out);
+    };
+    btn.addEventListener('click', doSearch);
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+    render(data);
+  })();
+</script>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>

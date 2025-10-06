@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bookmark Manager • Home</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <strong>Bookmark Manager</strong>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="bookmark-home.html">Home</a>
+        <a href="add-bookmark.html">Add</a>
+        <a href="view-bookmarks.php">View</a>
+        <a href="search-bookmarks.html">Search</a>
+        <a href="faq.html">FAQ</a>
+        <a href="sitemap.html">Sitemap</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="dashboard.php">Dashboard</a>
+      </nav>
+      <button id="theme-toggle" class="btn outline" aria-label="Toggle theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid cols-2">
+      <div class="card">
+        <h1>Simple Bookmark Management</h1>
+        <p class="help">Add links, view and search, with file-based storage.</p>
+        <ul>
+          <li>File storage: text, CSV, JSON</li>
+          <li>Client validation and sanitization</li>
+          <li>Sessions and login available</li>
+        </ul>
+        <div style="margin-top:.75rem">
+          <a class="btn" href="add-bookmark.html">Add Bookmark</a>
+          <a class="btn outline" href="view-bookmarks.php">View All</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>What’s inside</h2>
+        <ul>
+          <li>Practical 1: Pages + sitemap</li>
+          <li>Practical 2: Responsive layout</li>
+          <li>Practical 3: Validated form</li>
+          <li>Practical 4: FAQ interactions</li>
+          <li>Practical 5/9: JSON/Text display</li>
+          <li>Practical 6/13: PHP sanitize + hash (user)</li>
+          <li>Practical 7/10: Login/Logout</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">© 2025 CHARUSAT • Bookmark Manager</footer>
+  <script src="assets/portal.js" defer></script>
+</body>
+</html>

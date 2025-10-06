@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/portal.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h2>Student Registration</h2>
+        <form action="register.php" method="POST" novalidate id="regForm">
+            <div class="form-row two">
+                <div>
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" minlength="2" required />
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+            </div>
+            <div class="form-row two">
+                <div>
+                    <label for="phone">Mobile</label>
+                    <input id="phone" name="phone" type="tel" pattern="[6-9][0-9]{9}" placeholder="9876543210" required />
+                    <p class="form-help">10 digits, starts with 6-9</p>
+                </div>
+                <div>
+                    <label for="course">Course</label>
+                    <input id="course" name="course" type="text" placeholder="e.g., IT" required />
+                </div>
+            </div>
+            <div class="form-row two">
+                <div>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" minlength="8"
+                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}"
+                           required aria-describedby="pwdHelp strength" />
+                    <p id="pwdHelp" class="form-help">Min 8 chars, upper, lower, number, special</p>
+                    <meter id="strength" min="0" max="4" value="0" style="width:100%"></meter>
+                </div>
+                <div>
+                    <label for="confirm">Confirm Password</label>
+                    <input id="confirm" name="confirm" type="password" required />
+                </div>
+            </div>
+            <div class="form-row two">
+                <div>
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select role</option>
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="dob">Date of Birth</label>
+                    <input id="dob" name="dob" type="date" required />
+                </div>
+            </div>
+            <button class="btn" type="submit">Register</button>
+        </form>
+        <div id="clientErrors" class="alert" style="display:none" role="alert" aria-live="polite"></div>
+    </main>
+    <script>
+        // Password strength meter
+        const pwd = document.getElementById('password');
+        const str = document.getElementById('strength');
+        function scorePassword(v) {
+            let s = 0;
+            if (v.length >= 8) s++;
+            if (/[A-Z]/.test(v)) s++;
+            if (/[a-z]/.test(v)) s++;
+            if (/[0-9@\$!%*?&]/.test(v)) s++;
+            return s;
+        }
+        pwd.addEventListener('input', () => { str.value = scorePassword(pwd.value); });
+
+        // Basic client validation
+        document.getElementById('regForm').addEventListener('submit', (e) => {
+            const errors = [];
+            const confirm = document.getElementById('confirm');
+            if (pwd.value !== confirm.value) errors.push('Passwords do not match.');
+            const email = document.getElementById('email').value;
+            if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) errors.push('Invalid email format.');
+            const out = document.getElementById('clientErrors');
+            if (errors.length) {
+                e.preventDefault();
+                out.style.display = 'block';
+                out.textContent = errors.join(' ');
+            }
+        });
+    </script>
+</body>
+
+</html>

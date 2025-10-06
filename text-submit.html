@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Text Submit • Book Management System</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <strong>Submit Text</strong>
+    <button id="nav-toggle" class="nav-toggle">Menu</button>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+    </nav>
+    <button id="theme-toggle" class="btn outline">Theme</button>
+  </div>
+</header>
+<main class="container">
+  <h1>Submit a Message</h1>
+  <form class="form" action="php/store-text.php" method="post">
+    <div class="field">
+      <label for="msg">Message</label>
+      <textarea id="msg" name="message" rows="4" required></textarea>
+      <p class="help">This will be stored in a text and CSV file (demo of file I/O).</p>
+    </div>
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</main>
+<footer class="container footer">© 2025 Book Management System</footer>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • Book Management System</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <strong>Book Management System</strong>
+    <button id="nav-toggle" class="nav-toggle">Menu</button>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <button id="theme-toggle" class="btn outline">Theme</button>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Login</h1>
+  <form id="login-form" class="form" action="php/login.php" method="post">
+    <div class="field">
+      <label>Email</label>
+      <input class="input" type="email" name="email" required />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input class="input" type="password" name="password" required />
+    </div>
+    <div class="field" style="display:flex;align-items:center;gap:.5rem">
+      <input id="remember" type="checkbox" name="remember" />
+      <label for="remember">Remember me</label>
+    </div>
+    <div class="field">
+      <label>CAPTCHA: <span id="captcha-q" class="form-help"></span></label>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <input class="input" type="text" name="captcha_answer" placeholder="Answer" required />
+        <button id="captcha-refresh" class="btn outline" type="button">Refresh</button>
+      </div>
+    </div>
+    <button class="btn" type="submit">Login</button>
+  </form>
+</main>
+
+<footer class="container footer">© 2025 Book Management System</footer>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>

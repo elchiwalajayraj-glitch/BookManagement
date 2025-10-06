@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Title Portal</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+  <script defer src="assets/portal.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container flex between center">
+      <h1 class="text-balance">Project Title Portal</h1>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="portal-home.html" aria-current="page">Home</a></li>
+          <li><a href="aboutpage.html">About</a></li>
+          <li><a href="registeration .html">Register</a></li>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="students.html">Students/Events</a></li>
+          <li><a href="slider.html">FAQs & Slider</a></li>
+          <li><a href="dashboard.php">Dashboard</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="btn" aria-pressed="false" aria-label="Toggle theme">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid responsive gap">
+      <article class="card">
+        <h2>Student Role</h2>
+        <p>Register, login, view events, and manage your profile.</p>
+        <a class="btn" href="registeration .html">Get Started</a>
+      </article>
+      <article class="card">
+        <h2>Admin Role</h2>
+        <p>Manage users and events. Access protected tools.</p>
+        <a class="btn" href="dashboard.php">Open Dashboard</a>
+      </article>
+      <article class="card">
+        <h2>Dynamic UI</h2>
+        <p>Explore FAQs, sliders, and JSON-driven lists.</p>
+        <a class="btn" href="slider.html">Explore UI</a>
+      </article>
+    </section>
+
+    <section>
+      <h2>Key Pages (10+)</h2>
+      <ul class="list two-cols">
+        <li><a href="portal-home.html">Home</a></li>
+        <li><a href="aboutpage.html">About</a></li>
+        <li><a href="registeration .html">Registration</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="logout.php">Logout</a></li>
+        <li><a href="dashboard.php">Protected Dashboard</a></li>
+        <li><a href="students.html">Students & Events (JSON)</a></li>
+        <li><a href="slider.html">FAQs & Slider</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="review.html">Review</a></li>
+        <li><a href="booksmanagement.html">Books Management</a></li>
+        <li><a href="view book.html">View Book</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Navigation Flow</h2>
+      <ol>
+        <li>Home → Registration → Login</li>
+        <li>Login → Dashboard (protected)</li>
+        <li>Students/Events and FAQs accessible anytime</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 CHARUSAT | Project Title Portal</p>
+    </div>
+  </footer>
+</body>
+</html>

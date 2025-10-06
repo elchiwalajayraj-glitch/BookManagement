@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Bookmark</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+  <style>
+    .form .row { display:flex; gap:.75rem; flex-wrap:wrap }
+    .form .row > .field { flex: 1 1 240px }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <strong>Add Bookmark</strong>
+    <nav class="nav-links">
+      <a href="bookmark-home.html">Home</a>
+      <a href="view-bookmarks.php">View</a>
+    </nav>
+    <button id="theme-toggle" class="btn outline">Theme</button>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Add a new bookmark</h1>
+  <form id="bookmark-form" class="form" action="save.php" method="post" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" name="title" class="input" type="text" placeholder="My Link" required minlength="2" />
+      </div>
+      <div class="field">
+        <label for="url">URL</label>
+        <input id="url" name="url" class="input" type="url" placeholder="https://example.com" required />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="tags">Tags (comma separated)</label>
+        <input id="tags" name="tags" class="input" type="text" placeholder="study, web, notes" />
+      </div>
+      <div class="field">
+        <label for="note">Note</label>
+        <input id="note" name="note" class="input" type="text" placeholder="Optional note" />
+      </div>
+    </div>
+    <button class="btn" type="submit">Save Bookmark</button>
+  </form>
+</main>
+
+<footer class="container footer">© 2025 CHARUSAT</footer>
+<script>
+  document.getElementById('bookmark-form').addEventListener('submit', (e) => {
+    const url = document.getElementById('url').value.trim();
+    try { new URL(url); } catch { e.preventDefault(); alert('Please enter a valid URL.'); }
+  });
+</script>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>

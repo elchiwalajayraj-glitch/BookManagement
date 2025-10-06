@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Management System • Home</title>
+  <link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <strong>Book Management System</strong>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sitemap.html">Sitemap</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="dashboard.php">Dashboard</a>
+        <a href="events.html">Events</a>
+        <a href="students.html">Students</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <button id="theme-toggle" class="btn outline" aria-label="Toggle theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid cols-2">
+      <div class="card">
+        <h1>Welcome to the Book Management System</h1>
+        <p class="help">Add • Browse • Manage • Events</p>
+        <p>This simple college-level site demonstrates PHP sessions, cookies, and MySQL CRUD for a book management context.</p>
+        <div class="notice" role="status">
+          New: Check <a href="events.html">Events</a> and <a href="students.html">Students</a> pages for JSON rendering with pagination.
+        </div>
+        <div style="margin-top: 0.75rem;">
+          <a class="btn" href="register.html">Get Started</a>
+          <a class="btn outline" href="sitemap.html">View Sitemap</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="slider" aria-label="Highlights slider">
+          <div class="slide-track">
+            <div class="slide">
+              <h2>Responsive Layout</h2>
+              <p>Built using Flexbox/Grid and media queries.</p>
+            </div>
+            <div class="slide">
+              <h2>Validated Forms</h2>
+              <p>HTML5 + JS validation with strength meter.</p>
+            </div>
+            <div class="slide">
+              <h2>Sessions & Cookies</h2>
+              <p>Simple login/logout with remember-me.</p>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;justify-content:center;margin-top:.5rem">
+          <button id="slide-prev" class="btn outline" aria-label="Previous slide">Prev</button>
+          <button id="slide-next" class="btn outline" aria-label="Next slide">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid cols-3" style="margin-top:1rem">
+      <div class="card">
+        <h3>Roles</h3>
+        <ul>
+          <li>Student: Register, login, view books and events</li>
+          <li>Admin: Manage events and books (extension)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="register.html">Registration</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="dashboard.php">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Practicals Covered</h3>
+        <p class="help">1–7, 9–10, 13–15 (MySQL CRUD as future work)</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">© 2025 Book Management System • Demo</footer>
+  <script src="assets/portal.js" defer></script>
+</body>
+</html>
